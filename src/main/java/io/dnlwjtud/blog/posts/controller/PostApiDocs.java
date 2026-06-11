@@ -3,6 +3,7 @@ package io.dnlwjtud.blog.posts.controller;
 import io.dnlwjtud.blog.posts.dto.EditPostRequest;
 import io.dnlwjtud.blog.posts.dto.PostDescription;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -38,8 +39,42 @@ public interface PostApiDocs {
             Principal principal
     );
 
+    @Operation(
+            summary = "특정 게시글 조회",
+            description = "특정 게시글을 조회하기 위한 API입니다."
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "특정 번호에 해당하는 게시글 정보를 반환합니다.",
+            content = {
+                    @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(
+                                    implementation = PostDescription.class
+                            )
+                    )
+            }
+    )
     ResponseEntity<PostDescription> findById(@PathVariable Long id);
 
+    @Operation(
+            summary = "특정 게시글 조회",
+            description = "특정 게시글을 조회하기 위한 API입니다."
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "작성된 모든 게시물에 대한 목록을 조회하는 API입니다.",
+            content = {
+                    @Content(
+                            mediaType = "application/json",
+                            array = @ArraySchema(
+                                schema = @Schema(
+                                        implementation = PostDescription.class
+                                )
+                            )
+                    )
+            }
+    )
     ResponseEntity<List<PostDescription>> findAll();
 
     ResponseEntity<PostDescription> updatePost(

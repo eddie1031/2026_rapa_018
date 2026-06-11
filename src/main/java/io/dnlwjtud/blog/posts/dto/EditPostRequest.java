@@ -8,12 +8,27 @@ import org.hibernate.validator.constraints.Length;
 
 public record EditPostRequest(
 
+        @Schema(
+                description = "작성하고자 하는 게시물의 제목을 입력합니다.",
+                example = "너무 멋진 게시글 제목 1",
+                requiredMode = Schema.RequiredMode.REQUIRED,
+                minLength = 10,
+                maxLength = 100
+        )
         @NotBlank
         @Length(min = 10, max = 100)
         String title,
 
+        @Schema(
+                description = "작성하고자 하는 게시물의 내용을 입력합니다.",
+                example = "너무 멋진 게시글 내용 1",
+                requiredMode = Schema.RequiredMode.REQUIRED,
+                minLength = 10,
+                maxLength = 250
+        )
         @NotBlank
         @Length(min = 1, max = 250)
         String content
+
 ) {
 }

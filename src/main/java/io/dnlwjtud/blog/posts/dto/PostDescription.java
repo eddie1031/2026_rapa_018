@@ -9,13 +9,13 @@ public record PostDescription(
 
         @Schema(
             description = "게시물 제목",
-            example="게시글 제목 1"
+            example="너무 멋진 게시글 제목 1"
         )
         String title,
 
         @Schema(
             description = "게시물 내용",
-            example="게시글 내용 1"
+            example="너무 멋진 게시글 내용 1"
         )
         String content,
 
